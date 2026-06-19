@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.log
+*.lp
+*.mps
+*.sol
+*.xlsx
+*.xls
+.venv/
+venv/
+.env

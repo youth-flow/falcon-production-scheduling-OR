@@ -1,0 +1,37 @@
+\ Model Falcon_Scheduling_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xcdfd96b73e41d79e
+Minimize
+ 
+Subject To
+ demand_week11_part1: 24 x[11,1,1] + 21 x[11,2,1] = 4500
+ demand_week11_part2: 13.75 x[11,2,2] + 16.5 x[11,3,2] + 19.25 x[11,4,2]
+   = 4000
+ demand_week11_part3: 37.5 x[11,4,3] = 5000
+ demand_week11_part4: 39 x[11,1,4] + 39 x[11,5,4] = 5000
+ demand_week11_part5: 27 x[11,3,5] + 30 x[11,5,5] = 3800
+ max_time_week11_machine1: x[11,1,1] + x[11,1,4] + 8 z[11,1,1]
+   + 8 z[11,1,4] <= 168
+ max_time_week11_machine2: x[11,2,1] + x[11,2,2] + 10 z[11,2,1]
+   + 8 z[11,2,2] <= 168
+ max_time_week11_machine3: x[11,3,2] + x[11,3,5] + 10 z[11,3,2]
+   + 24 z[11,3,5] <= 168
+ max_time_week11_machine4: x[11,4,2] + x[11,4,3] + 8 z[11,4,2]
+   + 12 z[11,4,3] <= 168
+ max_time_week11_machine5: x[11,5,4] + x[11,5,5] + 8 z[11,5,4]
+   + 20 z[11,5,5] <= 168
+ bigM_11_2_1: x[11,2,1] - 1000 z[11,2,1] <= 0
+Bounds
+ x[11,1,1] free
+ x[11,1,4] free
+ x[11,2,1] free
+ x[11,2,2] free
+ x[11,3,2] free
+ x[11,4,2] free
+ x[11,4,3] free
+ x[11,5,4] free
+ x[11,5,5] free
+Binaries
+ z[11,1,1] z[11,1,4] z[11,2,1] z[11,2,2] z[11,3,2] z[11,3,5] z[11,4,2]
+ z[11,4,3] z[11,5,4] z[11,5,5]
+End
